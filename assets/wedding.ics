@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jeith and Gracious//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:jeith-gracious-wedding-20270116@jeith09.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270116T070000Z
+DTEND:20270116T130000Z
+SUMMARY:Jeith & Gracious Wedding
+LOCATION:Westwood Farm\, Care\, Tarlac City
+DESCRIPTION:Formal attire in our sage and green motif. Kindly avoid wearing white.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Jeith & Gracious Wedding tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR

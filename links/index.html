@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Send invitations · Jeith &amp; Gracious</title>
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+body{background:var(--cream);font-size:18px}
+.wrap{width:min(100% - 32px,720px);padding:44px 0 70px}
+h1{font-family:var(--script);font-weight:400;font-size:56px;text-align:center;margin:0;line-height:1.1}
+.intro{text-align:center;color:var(--ink-2);margin:6px 0 22px}
+.box{background:var(--paper);border:1px solid var(--line);padding:16px 18px;margin-top:12px}
+.who .lbl{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.tabs button{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.06em;padding:10px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.row{padding:14px 0;border-top:1px solid #ebe6d8}
+.row:first-child{border-top:0}
+.row b{display:block;font-family:var(--sans);font-size:14px;font-weight:600}
+.row code{display:block;font-size:13px;color:var(--ink-3);word-break:break-all;margin:2px 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button,.acts a{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  padding:10px 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;border-radius:2px}
+.acts .primary{background:var(--ink);color:var(--paper)}
+.acts .ok{background:var(--sage-2);border-color:var(--sage-2);color:#fff}
+.acts .warn{background:#b9852a;border-color:#b9852a;color:#fff}
+pre{white-space:pre-wrap;font-family:var(--serif);font-size:16px;background:#fff;border:1px solid var(--line);padding:12px 14px;margin:10px 0 0;display:none}
+pre.show{display:block}
+.note{font-size:15px;color:var(--ink-3);margin-top:8px}
+.test h2{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.test ol{margin:12px 0 0;padding-left:22px;font-size:16px}
+.test li{margin:4px 0}
+.test li.pass::marker{color:var(--sage-2)}
+.test .res{font-family:var(--sans);font-size:13px;font-weight:600}
+.test .res.pass{color:var(--sage-2)}.test .res.fail{color:#a2412b}.test .res.run{color:var(--ink-3)}
+.test .verdict{margin-top:12px;padding:12px 14px;font-size:16px;display:none}
+.test .verdict.good{display:block;background:var(--mint);color:var(--forest)}
+.test .verdict.bad{display:block;background:#f6e9e3;color:#7a3b2b}
+.foot{text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-top:44px}
+</style></head>
+<body><div class="wrap">
+<h1>Send invitations</h1>
+<p class="intro">For Jeith &amp; Gracious only. Type the person&rsquo;s name, choose the group, then tap <b>Copy message</b> and paste it in Messenger.</p>
+
+<div class="box test">
+  <h2>Google Sheet connection</h2>
+  <div id="conn-state" class="note">Checking&hellip;</div>
+  <div class="acts" style="margin-top:10px"><button type="button" class="primary" id="run-test">Test connection</button></div>
+  <ol id="test-steps" hidden></ol>
+  <div class="verdict" id="verdict"></div>
+</div>
+
+<div class="box who">
+  <label class="lbl" for="who">Name <i>&middot; e.g. Tito Ben &amp; Tita Liza</i></label>
+  <input id="who" class="inp" autocomplete="off" placeholder="Type the name here">
+  <p class="note">The name goes into the message and opens their invitation with &ldquo;Dear ___,&rdquo;. Family pages already have their names.</p>
+</div>
+<div class="tabs" id="tabs" role="group" aria-label="Group"></div>
+<div id="groups"></div>
+<p class="foot">Powered by <b style="font-family:Poppins,sans-serif;font-weight:800;letter-spacing:-.01em;text-transform:none"><span style="color:#0F1B3D">JET</span><span style="color:#1565C0">MIND</span></b> Solutions Enterprises</p>
+</div>
+<script src="../assets/config.js"></script>
+<script>
+var DATA = [{"name": "Guests", "rows": [{"folder": "guest-1", "label": "Guests · 1 seat", "personal": true, "group": "Guests", "seats": 1, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nTogether with our families, we would love for you to witness and celebrate our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 1 seat for you.\n\n💌 Open your invitation & RSVP here:\n{LINK}\n\nHindi mabuksan ang link? Okay lang po! Just reply \"Yes\" or \"Oo\" here. 😊\nKindly let us know by January 5, 2027.\n\n👗 Attire: formal, in our sage & green motif (please avoid white).\n\nWith love,\nJeith & Gracious"}, {"folder": "guest-2", "label": "Guests · 2 seats", "personal": true, "group": "Guests", "seats": 2, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nTogether with our families, we would love for you to witness and celebrate our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 2 seats for you.\n\n💌 Open your invitation & RSVP here:\n{LINK}\n\nHindi mabuksan ang link? Okay lang po! Just reply \"Yes\" or \"Oo\" here, with the name of your companion. 😊\nKindly let us know by January 5, 2027.\n\n👗 Attire: formal, in our sage & green motif (please avoid white).\n\nWith love,\nJeith & Gracious"}, {"folder": "guest-3", "label": "Guests · 3 seats", "personal": true, "group": "Guests", "seats": 3, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nTogether with our families, we would love for you to witness and celebrate our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 3 seats for you.\n\n💌 Open your invitation & RSVP here:\n{LINK}\n\nHindi mabuksan ang link? Okay lang po! Just reply \"Yes\" or \"Oo\" here, with the names of your companions. 😊\nKindly let us know by January 5, 2027.\n\n👗 Attire: formal, in our sage & green motif (please avoid white).\n\nWith love,\nJeith & Gracious"}, {"folder": "guest-4", "label": "Guests · 4 seats", "personal": true, "group": "Guests", "seats": 4, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nTogether with our families, we would love for you to witness and celebrate our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 4 seats for you.\n\n💌 Open your invitation & RSVP here:\n{LINK}\n\nHindi mabuksan ang link? Okay lang po! Just reply \"Yes\" or \"Oo\" here, with the names of your companions. 😊\nKindly let us know by January 5, 2027.\n\n👗 Attire: formal, in our sage & green motif (please avoid white).\n\nWith love,\nJeith & Gracious"}, {"folder": "guest-5", "label": "Guests · 5 seats", "personal": true, "group": "Guests", "seats": 5, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nTogether with our families, we would love for you to witness and celebrate our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 5 seats for you.\n\n💌 Open your invitation & RSVP here:\n{LINK}\n\nHindi mabuksan ang link? Okay lang po! Just reply \"Yes\" or \"Oo\" here, with the names of your companions. 😊\nKindly let us know by January 5, 2027.\n\n👗 Attire: formal, in our sage & green motif (please avoid white).\n\nWith love,\nJeith & Gracious"}]}, {"name": "Ninong", "rows": [{"folder": "ninong-1", "label": "Ninong · 1 seat", "personal": true, "group": "Ninong", "seats": 1, "fixed_name": "", "msg": "Mahal naming Ninong {NAME}, 🤍\n\nWith grateful hearts, we humbly invite you to stand with us as one of our Principal Sponsors as we make our vows before God.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n👔 Attire: Barong, in nude, champagne or beige tones\n\nWe have reserved 1 seat for you.\n\n💌 Your invitation & RSVP:\n{LINK}\n\nKung hindi po mabuksan ang link, simply reply \"Yes\" or \"Opo\" here. Kindly let us know by January 5, 2027.\n\nMaraming salamat po!\nJeith & Gracious"}, {"folder": "ninong-2", "label": "Ninong · 2 seats", "personal": true, "group": "Ninong", "seats": 2, "fixed_name": "", "msg": "Mahal naming Ninong {NAME}, 🤍\n\nWith grateful hearts, we humbly invite you to stand with us as one of our Principal Sponsors as we make our vows before God.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n👔 Attire: Barong, in nude, champagne or beige tones\n\nWe have reserved 2 seats for you.\n\n💌 Your invitation & RSVP:\n{LINK}\n\nKung hindi po mabuksan ang link, simply reply \"Yes\" or \"Opo\" here, with the name of your companion. Kindly let us know by January 5, 2027.\n\nMaraming salamat po!\nJeith & Gracious"}, {"folder": "ninong-3", "label": "Ninong · 3 seats", "personal": true, "group": "Ninong", "seats": 3, "fixed_name": "", "msg": "Mahal naming Ninong {NAME}, 🤍\n\nWith grateful hearts, we humbly invite you to stand with us as one of our Principal Sponsors as we make our vows before God.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n👔 Attire: Barong, in nude, champagne or beige tones\n\nWe have reserved 3 seats for you.\n\n💌 Your invitation & RSVP:\n{LINK}\n\nKung hindi po mabuksan ang link, simply reply \"Yes\" or \"Opo\" here, with the names of your companions. Kindly let us know by January 5, 2027.\n\nMaraming salamat po!\nJeith & Gracious"}, {"folder": "ninong-4", "label": "Ninong · 4 seats", "personal": true, "group": "Ninong", "seats": 4, "fixed_name": "", "msg": "Mahal naming Ninong {NAME}, 🤍\n\nWith grateful hearts, we humbly invite you to stand with us as one of our Principal Sponsors as we make our vows before God.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n👔 Attire: Barong, in nude, champagne or beige tones\n\nWe have reserved 4 seats for you.\n\n💌 Your invitation & RSVP:\n{LINK}\n\nKung hindi po mabuksan ang link, simply reply \"Yes\" or \"Opo\" here, with the names of your companions. Kindly let us know by January 5, 2027.\n\nMaraming salamat po!\nJeith & Gracious"}, {"folder": "ninong-5", "label": "Ninong · 5 seats", "personal": true, "group": "Ninong", "seats": 5, "fixed_name": "", "msg": "Mahal naming Ninong {NAME}, 🤍\n\nWith grateful hearts, we humbly invite you to stand with us as one of our Principal Sponsors as we make our vows before God.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n👔 Attire: Barong, in nude, champagne or beige tones\n\nWe have reserved 5 seats for you.\n\n💌 Your invitation & RSVP:\n{LINK}\n\nKung hindi po mabuksan ang link, simply reply \"Yes\" or \"Opo\" here, with the names of your companions. Kindly let us know by January 5, 2027.\n\nMaraming salamat po!\nJeith & Gracious"}]}, {"name": "Ninang", "rows": [{"folder": "ninang-1", "label": "Ninang · 1 seat", "personal": true, "group": "Ninang", "seats": 1, "fixed_name": "", "msg": "Mahal naming Ninang {NAME}, 🤍\n\nWith grateful hearts, we humbly invite you to stand with us as one of our Principal Sponsors as we make our vows before God.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n👗 Attire: Filipiñana, in nude, champagne or beige tones\n\nWe have reserved 1 seat for you.\n\n💌 Your invitation & RSVP:\n{LINK}\n\nKung hindi po mabuksan ang link, simply reply \"Yes\" or \"Opo\" here. Kindly let us know by January 5, 2027.\n\nMaraming salamat po!\nJeith & Gracious"}, {"folder": "ninang-2", "label": "Ninang · 2 seats", "personal": true, "group": "Ninang", "seats": 2, "fixed_name": "", "msg": "Mahal naming Ninang {NAME}, 🤍\n\nWith grateful hearts, we humbly invite you to stand with us as one of our Principal Sponsors as we make our vows before God.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n👗 Attire: Filipiñana, in nude, champagne or beige tones\n\nWe have reserved 2 seats for you.\n\n💌 Your invitation & RSVP:\n{LINK}\n\nKung hindi po mabuksan ang link, simply reply \"Yes\" or \"Opo\" here, with the name of your companion. Kindly let us know by January 5, 2027.\n\nMaraming salamat po!\nJeith & Gracious"}, {"folder": "ninang-3", "label": "Ninang · 3 seats", "personal": true, "group": "Ninang", "seats": 3, "fixed_name": "", "msg": "Mahal naming Ninang {NAME}, 🤍\n\nWith grateful hearts, we humbly invite you to stand with us as one of our Principal Sponsors as we make our vows before God.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n👗 Attire: Filipiñana, in nude, champagne or beige tones\n\nWe have reserved 3 seats for you.\n\n💌 Your invitation & RSVP:\n{LINK}\n\nKung hindi po mabuksan ang link, simply reply \"Yes\" or \"Opo\" here, with the names of your companions. Kindly let us know by January 5, 2027.\n\nMaraming salamat po!\nJeith & Gracious"}, {"folder": "ninang-4", "label": "Ninang · 4 seats", "personal": true, "group": "Ninang", "seats": 4, "fixed_name": "", "msg": "Mahal naming Ninang {NAME}, 🤍\n\nWith grateful hearts, we humbly invite you to stand with us as one of our Principal Sponsors as we make our vows before God.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n👗 Attire: Filipiñana, in nude, champagne or beige tones\n\nWe have reserved 4 seats for you.\n\n💌 Your invitation & RSVP:\n{LINK}\n\nKung hindi po mabuksan ang link, simply reply \"Yes\" or \"Opo\" here, with the names of your companions. Kindly let us know by January 5, 2027.\n\nMaraming salamat po!\nJeith & Gracious"}, {"folder": "ninang-5", "label": "Ninang · 5 seats", "personal": true, "group": "Ninang", "seats": 5, "fixed_name": "", "msg": "Mahal naming Ninang {NAME}, 🤍\n\nWith grateful hearts, we humbly invite you to stand with us as one of our Principal Sponsors as we make our vows before God.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n👗 Attire: Filipiñana, in nude, champagne or beige tones\n\nWe have reserved 5 seats for you.\n\n💌 Your invitation & RSVP:\n{LINK}\n\nKung hindi po mabuksan ang link, simply reply \"Yes\" or \"Opo\" here, with the names of your companions. Kindly let us know by January 5, 2027.\n\nMaraming salamat po!\nJeith & Gracious"}]}, {"name": "Groomsmen", "rows": [{"folder": "groomsmen-1", "label": "Groomsmen · 1 seat", "personal": true, "group": "Groomsmen", "seats": 1, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nThank you for standing with us as one of our Groomsmen! Here is your personal invitation to our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 1 seat for you.\n\n💌 Your invitation:\n{LINK}\n\n👔 Not yet measured for your attire? Please visit Mendoza Gown at the Tarlac City Public Market, F. Tañedo St. (back of Chowking).\n\nSee you there!\nJeith & Gracious"}, {"folder": "groomsmen-2", "label": "Groomsmen · 2 seats", "personal": true, "group": "Groomsmen", "seats": 2, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nThank you for standing with us as one of our Groomsmen! Here is your personal invitation to our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 2 seats for you.\n\n💌 Your invitation:\n{LINK}\n\n👔 Not yet measured for your attire? Please visit Mendoza Gown at the Tarlac City Public Market, F. Tañedo St. (back of Chowking).\n\nSee you there!\nJeith & Gracious"}, {"folder": "groomsmen-3", "label": "Groomsmen · 3 seats", "personal": true, "group": "Groomsmen", "seats": 3, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nThank you for standing with us as one of our Groomsmen! Here is your personal invitation to our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 3 seats for you.\n\n💌 Your invitation:\n{LINK}\n\n👔 Not yet measured for your attire? Please visit Mendoza Gown at the Tarlac City Public Market, F. Tañedo St. (back of Chowking).\n\nSee you there!\nJeith & Gracious"}, {"folder": "groomsmen-4", "label": "Groomsmen · 4 seats", "personal": true, "group": "Groomsmen", "seats": 4, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nThank you for standing with us as one of our Groomsmen! Here is your personal invitation to our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 4 seats for you.\n\n💌 Your invitation:\n{LINK}\n\n👔 Not yet measured for your attire? Please visit Mendoza Gown at the Tarlac City Public Market, F. Tañedo St. (back of Chowking).\n\nSee you there!\nJeith & Gracious"}, {"folder": "groomsmen-5", "label": "Groomsmen · 5 seats", "personal": true, "group": "Groomsmen", "seats": 5, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nThank you for standing with us as one of our Groomsmen! Here is your personal invitation to our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 5 seats for you.\n\n💌 Your invitation:\n{LINK}\n\n👔 Not yet measured for your attire? Please visit Mendoza Gown at the Tarlac City Public Market, F. Tañedo St. (back of Chowking).\n\nSee you there!\nJeith & Gracious"}]}, {"name": "Bridesmaids", "rows": [{"folder": "bridesmaids-1", "label": "Bridesmaids · 1 seat", "personal": true, "group": "Bridesmaids", "seats": 1, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nThank you for standing with us as one of our Bridesmaids! Here is your personal invitation to our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 1 seat for you.\n\n💌 Your invitation:\n{LINK}\n\n👗 Not yet measured for your attire? Please visit Mendoza Gown at the Tarlac City Public Market, F. Tañedo St. (back of Chowking).\n\nSee you there!\nJeith & Gracious"}, {"folder": "bridesmaids-2", "label": "Bridesmaids · 2 seats", "personal": true, "group": "Bridesmaids", "seats": 2, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nThank you for standing with us as one of our Bridesmaids! Here is your personal invitation to our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 2 seats for you.\n\n💌 Your invitation:\n{LINK}\n\n👗 Not yet measured for your attire? Please visit Mendoza Gown at the Tarlac City Public Market, F. Tañedo St. (back of Chowking).\n\nSee you there!\nJeith & Gracious"}, {"folder": "bridesmaids-3", "label": "Bridesmaids · 3 seats", "personal": true, "group": "Bridesmaids", "seats": 3, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nThank you for standing with us as one of our Bridesmaids! Here is your personal invitation to our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 3 seats for you.\n\n💌 Your invitation:\n{LINK}\n\n👗 Not yet measured for your attire? Please visit Mendoza Gown at the Tarlac City Public Market, F. Tañedo St. (back of Chowking).\n\nSee you there!\nJeith & Gracious"}, {"folder": "bridesmaids-4", "label": "Bridesmaids · 4 seats", "personal": true, "group": "Bridesmaids", "seats": 4, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nThank you for standing with us as one of our Bridesmaids! Here is your personal invitation to our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 4 seats for you.\n\n💌 Your invitation:\n{LINK}\n\n👗 Not yet measured for your attire? Please visit Mendoza Gown at the Tarlac City Public Market, F. Tañedo St. (back of Chowking).\n\nSee you there!\nJeith & Gracious"}, {"folder": "bridesmaids-5", "label": "Bridesmaids · 5 seats", "personal": true, "group": "Bridesmaids", "seats": 5, "fixed_name": "", "msg": "Hi {NAME}! 🤍\n\nThank you for standing with us as one of our Bridesmaids! Here is your personal invitation to our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nWe have reserved 5 seats for you.\n\n💌 Your invitation:\n{LINK}\n\n👗 Not yet measured for your attire? Please visit Mendoza Gown at the Tarlac City Public Market, F. Tañedo St. (back of Chowking).\n\nSee you there!\nJeith & Gracious"}]}, {"name": "Family", "rows": [{"folder": "mr-and-mrs-parazo", "label": "Mr. and Mrs. Parazo (Ruel & Jeny Lyn) · parents of the groom", "personal": false, "group": "Family", "seats": 2, "fixed_name": "Mr. and Mrs. Parazo", "msg": "To Mr. and Mrs. Parazo, 🤍\n\nWith grateful hearts, we are sending you our wedding invitation. This day would not be possible without your love and your sacrifices. Thank you for every prayer, and for everything you have given so that we can begin this new chapter.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nSpecial seats of honor have been prepared for you both.\n\n💌 Your invitation:\n{LINK}\n\nMaraming, maraming salamat po!\nJeith & Gracious"}, {"folder": "ptr-ricky", "label": "Ptr. Ricky De Guzman · father of the bride, pastor & officiant", "personal": false, "group": "Family", "seats": 1, "fixed_name": "Ptr. Ricky De Guzman", "msg": "Dear Ptr. Ricky, 🤍\n\nWith grateful hearts, we are sending you our wedding invitation. You have been a father to Gracious, and a pastor and mentor to Jeith, guiding him as a member of the church and as one of its leaders. Thank you for your love, wisdom and prayers, and for the honor of having you officiate our wedding.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nA special seat of honor has been prepared for you.\n\n💌 Your invitation:\n{LINK}\n\nMaraming salamat po, Pastor!\nJeith & Gracious"}, {"folder": "tita-beth", "label": "Tita Beth (Mrs. Erlinda De Guzman) · mother of the bride", "personal": false, "group": "Family", "seats": 1, "fixed_name": "Mrs. Erlinda De Guzman", "msg": "Dear Tita Beth, 🤍\n\nWith grateful hearts, we are sending you our wedding invitation. Thank you for your love, sacrifices and prayers, for raising Gracious, and for guiding and encouraging Jeith in the church as a member and as one of its leaders.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nA special seat of honor has been prepared for you.\n\n💌 Your invitation:\n{LINK}\n\nMaraming salamat po, Tita Beth!\nJeith & Gracious"}, {"folder": "generous-lency", "label": "Generous Lency \"Glen\" De Guzman · sister of the bride (in America, can’t attend)", "personal": false, "group": "Family", "seats": 1, "fixed_name": "Generous Lency \"Glen\" De Guzman", "msg": "Dear Glen, 🤍\n\nWe know you won't be able to make it home for our wedding, but we wanted you to have your very own invitation. Even with an ocean between us, you are always close to our hearts. Thank you for your love and prayers from America.\n\n📅 Saturday, January 16, 2027 · 3:00 PM (Philippine time)\n📍 Westwood Farm, Care, Tarlac City\n\nYou'll be with us in spirit, and we'll be thinking of you.\n\n💌 Your invitation:\n{LINK}\n\nWe love you and miss you!\nJeith & Gracious"}, {"folder": "glorious-gail", "label": "Glorious Gail De Guzman · sister of the bride", "personal": false, "group": "Family", "seats": 1, "fixed_name": "Glorious Gail De Guzman", "msg": "Dear Glorious Gail, 🤍\n\nHere is your personal invitation to our wedding! Thank you for your love and support. Our day won't be complete without you.\n\n📅 Saturday, January 16, 2027 · 3:00 PM\n📍 Westwood Farm, Care, Tarlac City\n\nA special seat of honor has been prepared for you.\n\n💌 Your invitation:\n{LINK}\n\nSee you there!\nJeith & Gracious"}]}];
+var W = window.WEDDING || {}, URL_ = (W.rsvpScriptUrl || "").trim();
+var connected = /^https:\/\/script\.google(usercontent)?\.com\//.test(URL_);
+var base = location.href.replace(/links\/.*$/, "");
+var current = DATA[0].name;
+
+function nameVal() { return document.getElementById("who").value.trim(); }
+function linkFor(r) { var n = nameVal(); return base + r.folder + "/" + (r.personal && n ? "?to=" + encodeURIComponent(n) : ""); }
+function msgFor(r) { var n = nameVal() || "[Name]"; return r.msg.split("{LINK}").join(linkFor(r)).split("{NAME}").join(n); }
+
+function withTimeout(p, ms) { return new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error("timeout")); }, ms); p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); }); }); }
+function api(params) {   // JSONP, so it works even where the browser blocks reading JSON
+  return new Promise(function (resolve, reject) {
+    var cb = "jg" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), s = document.createElement("script"), settled = false;
+    function finish() { clearTimeout(t); try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+    var t = setTimeout(function () { if (!settled) { settled = true; finish(); reject(new Error("timeout")); } }, 20000);
+    window[cb] = function (data) { if (settled) return; settled = true; finish(); resolve(data); };
+    var q = new URLSearchParams(params); q.set("callback", cb); q.set("_", Date.now());
+    s.src = URL_ + (URL_.indexOf("?") > -1 ? "&" : "?") + q.toString();
+    s.onerror = function () { if (!settled) { settled = true; finish(); reject(new Error("no answer from the sheet")); } };
+    s.onload = function () { setTimeout(function () { if (!settled) { settled = true; finish(); reject(new Error("no answer from the sheet")); } }, 300); };
+    document.head.appendChild(s);
+  });
+}
+function postReply(rec) {
+  return withTimeout(fetch(URL_, { method: "POST", body: new URLSearchParams(rec) })
+    .then(function (r) { return r.text(); })
+    .then(function (t) { try { return JSON.parse(t); } catch (e) { throw new Error("not json"); } }), 20000);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise(function (res, rej) {
+    var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy") ? res() : rej(); } catch (e) { rej(e); } t.remove();
+  });
+}
+function flash(btn, label, text, cls) {
+  btn.classList.remove("ok", "warn"); btn.classList.add(cls || "ok"); btn.textContent = text;
+  clearTimeout(btn._t); btn._t = setTimeout(function () { btn.classList.remove("ok", "warn"); btn.textContent = label; }, 2600);
+}
+function logInvite(r) {
+  if (!connected) return Promise.resolve(null);
+  var n = r.fixed_name || nameVal();
+  if (!n) return Promise.resolve(null);
+  return api({ action: "invite", name: n, group: r.group, seats: r.seats, page: r.folder })
+    .then(function (j) { return !!(j && j.ok); }).catch(function () { return false; });
+}
+
+function draw() {
+  var tabs = document.getElementById("tabs"); tabs.innerHTML = "";
+  DATA.forEach(function (g) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = g.name;
+    b.setAttribute("aria-pressed", g.name === current);
+    b.onclick = function () { current = g.name; draw(); };
+    tabs.appendChild(b);
+  });
+  var box = document.getElementById("groups"); box.innerHTML = "";
+  DATA.filter(function (g) { return g.name === current; }).forEach(function (g) {
+    var wrap = document.createElement("div"); wrap.className = "box"; box.appendChild(wrap);
+    g.rows.forEach(function (r) {
+      var row = document.createElement("div"); row.className = "row";
+      var u = linkFor(r);
+      row.innerHTML = '<b></b><code></code><div class="acts"><button class="primary" type="button">Copy message</button>' +
+        '<button type="button">Copy link</button><button type="button" class="pv">Preview</button><a target="_blank" rel="noopener">Open</a></div><pre></pre>';
+      row.querySelector("b").textContent = r.label;
+      row.querySelector("code").textContent = u;
+      row.querySelector("a").href = u;
+      var pre = row.querySelector("pre"); pre.textContent = msgFor(r);
+      var bs = row.querySelectorAll("button");
+      bs[0].onclick = function () {
+        var btn = bs[0];
+        copyText(msgFor(r)).then(function () {
+          flash(btn, "Copy message", connected ? "Copied \u00b7 listing\u2026" : "Copied!");
+          logInvite(r).then(function (listed) {
+            if (listed === true) flash(btn, "Copy message", "Copied & listed \u2713");
+            else if (listed === false) flash(btn, "Copy message", "Copied (not listed)", "warn");
+          });
+        }).catch(function () { prompt("Copy this message:", msgFor(r)); });
+      };
+      bs[1].onclick = function () { copyText(linkFor(r)).then(function () { flash(bs[1], "Copy link", "Copied!"); }).catch(function () { prompt("Copy this link:", linkFor(r)); }); };
+      bs[2].onclick = function () { pre.textContent = msgFor(r); pre.classList.toggle("show"); };
+      wrap.appendChild(row);
+    });
+  });
+}
+document.getElementById("who").addEventListener("input", function () {
+  var open = Array.prototype.map.call(document.querySelectorAll("pre"), function (p) { return p.classList.contains("show"); });
+  draw();
+  document.querySelectorAll("pre").forEach(function (p, i) { if (open[i]) p.classList.add("show"); });
+});
+
+// ---------- connection test ----------
+var stateEl = document.getElementById("conn-state");
+if (!URL_) stateEl.innerHTML = "Not connected yet. Paste your Apps Script Web app URL into <b>assets/config.js</b> (rsvpScriptUrl).";
+else if (/\/dev(\?|$)/.test(URL_)) { stateEl.innerHTML = "This is a <b>test (/dev) URL</b>. Use the Web app URL that ends in <b>/exec</b>."; connected = false; }
+else if (!connected) stateEl.innerHTML = "The URL in config.js doesn&rsquo;t look like a Google Apps Script Web app URL.";
+else stateEl.innerHTML = "Connected to your Apps Script URL. Tap <b>Test connection</b> once after setting up, and again any time you want peace of mind.";
+
+document.getElementById("run-test").onclick = function () {
+  var btn = this, list = document.getElementById("test-steps"), verdict = document.getElementById("verdict");
+  if (!connected) { verdict.className = "verdict bad"; verdict.innerHTML = "Add the correct <b>/exec</b> URL to config.js first, upload it, wait 2 minutes, then reload this page."; return; }
+  btn.disabled = true; list.hidden = false; list.innerHTML = ""; verdict.className = "verdict";
+  var id = "TEST-" + Date.now().toString(36), steps = [
+    ["The sheet answers", function () { return api({ action: "ping" }).then(function (j) {
+      if (!j || !j.ok) throw new Error("no answer");
+      var need = ["Guests", "Ninong", "Ninang", "Invite List", "Summary"].filter(function (t) { return j.tabs.indexOf(t) < 0; });
+      if (need.length) throw new Error("missing tabs: " + need.join(", ") + " (run setup)");
+      return "version " + j.version; }); }],
+    ["A guest reply is saved", function () {
+      var rec = { id: id, name: id, response: "Attending", seats_reserved: 2, seats_confirmed: 2, companions: "", invitation: "Ninang", message: "connection test", page: "test", link_name: id };
+      return postReply(rec).catch(function () { return { ok: false }; }).then(function (j) {
+        return api({ action: "check", id: id }).then(function (c) {
+          if (c && c.found && c.tab === "Ninang") return j && j.ok ? "saved in the Ninang tab" : "saved (backup check)";
+          return api(Object.assign({ action: "rsvp" }, rec)).then(function (j2) {
+            if (j2 && j2.ok) return "saved with the backup method";
+            throw new Error("not saved");
+          });
+        });
+      }); }],
+    ["The invite list is updated", function () { return api({ action: "invite", name: id, group: "Guests", seats: 1, page: "test" }).then(function (j) { if (!j || !j.ok) throw new Error("not saved"); return "ok"; }); }],
+    ["Test rows are removed", function () { return api({ action: "cleanup", id: id }).then(function (j) { if (!j || !j.ok) throw new Error("could not clean up"); return j.removed + " test rows removed"; }); }]
+  ];
+  var i = 0;
+  (function next() {
+    if (i >= steps.length) { btn.disabled = false; verdict.className = "verdict good"; verdict.innerHTML = "<b>All good!</b> Replies from the invitation pages will reach your Google Sheet."; return; }
+    var li = document.createElement("li"); li.innerHTML = steps[i][0] + ' <span class="res run">checking&hellip;</span>'; list.appendChild(li);
+    steps[i][1]().then(function (msg) {
+      li.className = "pass"; li.querySelector(".res").className = "res pass"; li.querySelector(".res").textContent = "\u2713 " + msg; i++; next();
+    }).catch(function (e) {
+      btn.disabled = false;
+      li.querySelector(".res").className = "res fail"; li.querySelector(".res").textContent = "\u2717 " + (e && e.message || "failed");
+      verdict.className = "verdict bad";
+      verdict.innerHTML = "<b>Not working yet.</b> Check: (1) Deploy as <b>Web app</b>, Execute as <b>Me</b>, Who has access <b>Anyone</b>; " +
+        "(2) the URL in config.js ends with <b>/exec</b>; (3) you ran <b>setup</b> once; (4) after changing the script you chose " +
+        "<b>Manage deployments &rarr; Edit &rarr; New version</b>.";
+    });
+  })();
+};
+draw();
+</script></body></html>
