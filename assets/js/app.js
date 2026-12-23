@@ -5,6 +5,7 @@
   var body = document.body;
   var ROOT = body.getAttribute("data-root") || "./";
   var TYPE = body.getAttribute("data-sheet") || "Guest";
+  var PAIR = parseInt(body.getAttribute("data-pair") || "1", 10) || 1;   // 2 on Ninong & Ninang pages: both names go in the name field
   var SEATS = parseInt(body.getAttribute("data-seats"), 10) || 1;
   var PAGE = body.getAttribute("data-page") || "";
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -238,15 +239,15 @@
     if (!companionsBox) return;
     var keep = $$("input", companionsBox).map(function (i) { return i.value; });
     companionsBox.innerHTML = "";
-    for (var i = 1; i < using; i++) {
-      var inp = document.createElement("input");
+    for (var i = PAIR; i < using; i++) {
+      var inp = document.createElement("input"), n = i - PAIR + 1;
       inp.className = "inp"; inp.type = "text"; inp.autocomplete = "off"; inp.maxLength = 80;
-      inp.placeholder = using > 2 ? "Companion " + i : "Companion's name";
-      if (i > 1) inp.style.marginTop = "8px";
-      inp.value = keep[i - 1] || "";
+      inp.placeholder = using - PAIR > 1 ? "Companion " + n : "Companion's name";
+      if (n > 1) inp.style.marginTop = "8px";
+      inp.value = keep[n - 1] || "";
       companionsBox.appendChild(inp);
     }
-    $$(".companion-wrap", form).forEach(function (w) { w.style.display = using > 1 && answer === "yes" ? "" : "none"; });
+    $$(".companion-wrap", form).forEach(function (w) { w.style.display = using > PAIR && answer === "yes" ? "" : "none"; });
   }
   if (pick) $$("button", pick).forEach(function (b) {
     b.onclick = function () {
@@ -314,7 +315,7 @@
 
     var prev = store.get(KEY);
     var companions = answer === "yes" && companionsBox
-      ? $$("input", companionsBox).slice(0, using - 1).map(function (i) { return i.value.trim(); }).filter(Boolean).join(", ") : "";
+      ? $$("input", companionsBox).slice(0, Math.max(0, using - PAIR)).map(function (i) { return i.value.trim(); }).filter(Boolean).join(", ") : "";
     var rec = {
       id: (prev && prev.id) || newId(), name: name,
       response: answer === "yes" ? "Attending" : "Not attending",
